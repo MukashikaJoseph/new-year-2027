@@ -24,7 +24,6 @@ st.markdown(
         text-align: center;
     }
 
-    /* Glowing Gold Shimmer Title */
     .gold-title {
         font-size: 2.6em;
         font-weight: 900;
@@ -35,7 +34,6 @@ st.markdown(
         margin-bottom: 5px;
     }
 
-    /* Countdown Styling */
     [data-testid="stMetricLabel"] {
         color: #FFD700 !important;
         font-weight: 700 !important;
@@ -50,7 +48,6 @@ st.markdown(
         text-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
     }
 
-    /* Glassmorphism Celebration Card */
     .wish-box {
         background: rgba(255, 255, 255, 0.08);
         backdrop-filter: blur(12px);
@@ -78,9 +75,11 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# Set to Hong Kong Time (UTC+8)
 HK_TZ = ZoneInfo("Asia/Hong_Kong")
 TARGET_DATE = datetime(2027, 1, 1, 0, 0, 0, tzinfo=HK_TZ)
+
+# Secret URL check: ?preview=true
+is_preview = st.query_params.get("preview") == "true"
 
 placeholder = st.empty()
 
@@ -89,7 +88,7 @@ while True:
     remaining = TARGET_DATE - now
 
     with placeholder.container():
-        if remaining.total_seconds() > 0:
+        if remaining.total_seconds() > 0 and not is_preview:
             days = remaining.days
             hours, remainder = divmod(remaining.seconds, 3600)
             minutes, seconds = divmod(remainder, 60)
