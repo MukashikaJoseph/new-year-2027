@@ -34,9 +34,9 @@ header[data-testid="stHeader"] { display: none; }
 .wt { color: #FFD700; font-size: 1.25em; font-weight: 800; margin-bottom: 14px; line-height: 1.35; }
 .wb { font-size: 0.98em; line-height: 1.65; color: #f2f2f2; margin-bottom: 16px; }
 .ws { color: #FFD700; font-weight: 700; font-size: 1.02em; margin: 0; }
-div[data-testid="stHorizontalBlock"] { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 10px !important; }
-div[data-testid="stHorizontalBlock"] > div[data-testid="column"] { width: 50% !important; flex: 1 1 50% !important; min-width: 0 !important; }
-div.stButton > button { background: rgba(255,255,255,0.08) !important; color: #FFF !important; border: 1px solid rgba(255,215,0,0.45) !important; border-radius: 50px !important; padding: 0.55rem 0.6rem !important; font-size: 0.85em !important; font-weight: 600 !important; white-space: nowrap !important; }
+div[data-testid="stHorizontalBlock"] { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 8px !important; width: 100% !important; }
+div[data-testid="stHorizontalBlock"] > div { flex: 1 1 0px !important; min-width: 0 !important; width: auto !important; }
+div.stButton > button { width: 100% !important; background: rgba(255,255,255,0.08) !important; color: #FFF !important; border: 1px solid rgba(255,215,0,0.45) !important; border-radius: 50px !important; padding: 0.5rem 0.3rem !important; font-size: 0.78em !important; font-weight: 600 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
 @keyframes fw { 0% { transform: translate(var(--x), 25vmin); width: 0.5vmin; opacity: 1; } 50% { width: 0.5vmin; opacity: 1; } 100% { width: 42vmin; opacity: 0; } }
 .fw, .fw::before, .fw::after { --c1:#FFD700; --c2:#FF69B4; --c3:#00FFFF; --c4:#ADFF2F; --y:-36vmin; --x:-50%; content:""; animation: fw 2.2s infinite; position:fixed; top:22%; left:50%; transform:translate(-50%,var(--y)); width:0.5vmin; aspect-ratio:1; background: radial-gradient(circle,var(--c1) 0.4vmin,#0000 0) 50% 0%, radial-gradient(circle,var(--c2) 0.4vmin,#0000 0) 100% 50%, radial-gradient(circle,var(--c3) 0.4vmin,#0000 0) 50% 100%, radial-gradient(circle,var(--c4) 0.4vmin,#0000 0) 0% 50%, radial-gradient(circle,var(--c1) 0.4vmin,#0000 0) 80% 80%, radial-gradient(circle,var(--c2) 0.4vmin,#0000 0) 20% 80%; background-size:0.5vmin 0.5vmin; background-repeat:no-repeat; pointer-events:none; z-index:999; }
 .fw:nth-child(2) { --x: 26vmin; --y: -38vmin; animation-delay: -0.7s; }
