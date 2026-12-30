@@ -24,14 +24,17 @@ st.markdown(
         text-align: center;
     }
 
-    .gold-title {
-        font-size: 2.6em;
+    .title-wrapper {
+        font-size: 2.5em;
         font-weight: 900;
+        margin-bottom: 5px;
+    }
+
+    .gold-title {
         background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         text-shadow: 0px 0px 25px rgba(255, 215, 0, 0.35);
-        margin-bottom: 5px;
     }
 
     [data-testid="stMetricLabel"] {
@@ -70,6 +73,110 @@ st.markdown(
         font-weight: 700;
         margin-bottom: 15px;
     }
+
+    /* Animated Fireworks Burst Effect */
+    @keyframes firework {
+        0% { transform: translate(var(--x), var(--initialY)); width: var(--initialSize); opacity: 1; }
+        50% { width: 0.5vmin; opacity: 1; }
+        100% { width: var(--finalSize); opacity: 0; }
+    }
+
+    .firework, .firework::before, .firework::after {
+        --initialSize: 0.5vmin;
+        --finalSize: 45vmin;
+        --particleSize: 0.35vmin;
+        --color1: yellow;
+        --color2: khaki;
+        --color3: white;
+        --color4: lime;
+        --color5: gold;
+        --color6: mediumseagreen;
+        --y: -30vmin;
+        --x: -50%;
+        --initialY: 60vmin;
+        content: "";
+        animation: firework 2.2s infinite;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, var(--y));
+        width: var(--initialSize);
+        aspect-ratio: 1;
+        background: 
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 50% 0%,
+            radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 100% 50%,
+            radial-gradient(circle, var(--color3) var(--particleSize), #0000 0) 50% 100%,
+            radial-gradient(circle, var(--color4) var(--particleSize), #0000 0) 0% 50%,
+            radial-gradient(circle, var(--color5) var(--particleSize), #0000 0) 80% 90%,
+            radial-gradient(circle, var(--color6) var(--particleSize), #0000 0) 95% 90%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 90% 70%,
+            radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 100% 60%,
+            radial-gradient(circle, var(--color3) var(--particleSize), #0000 0) 55% 80%,
+            radial-gradient(circle, var(--color4) var(--particleSize), #0000 0) 70% 77%,
+            radial-gradient(circle, var(--color5) var(--particleSize), #0000 0) 22% 90%,
+            radial-gradient(circle, var(--color6) var(--particleSize), #0000 0) 45% 90%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 33% 70%,
+            radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 10% 60%,
+            radial-gradient(circle, var(--color3) var(--particleSize), #0000 0) 31% 80%,
+            radial-gradient(circle, var(--color4) var(--particleSize), #0000 0) 28% 77%,
+            radial-gradient(circle, var(--color5) var(--particleSize), #0000 0) 13% 72%,
+            radial-gradient(circle, var(--color6) var(--particleSize), #0000 0) 80% 10%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 95% 14%,
+            radial-gradient(circle, var(--color2) var(--particleSize), #0000 0) 90% 23%,
+            radial-gradient(circle, var(--color3) var(--particleSize), #0000 0) 100% 43%,
+            radial-gradient(circle, var(--color4) var(--particleSize), #0000 0) 85% 27%,
+            radial-gradient(circle, var(--color5) var(--particleSize), #0000 0) 77% 37%,
+            radial-gradient(circle, var(--color6) var(--particleSize), #0000 0) 60% 7%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 22% 14%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 45% 20%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 33% 34%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 10% 29%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 31% 37%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 28% 7%,
+            radial-gradient(circle, var(--color1) var(--particleSize), #0000 0) 13% 42%;
+        background-size: var(--initialSize) var(--initialSize);
+        background-repeat: no-repeat;
+        pointer-events: none;
+        z-index: 999;
+    }
+
+    .firework::before {
+        --x: -50%;
+        --y: -50%;
+        --initialY: -50%;
+        transform: translate(-50%, -50%) rotate(40deg) scale(1.3) rotateY(40deg);
+    }
+
+    .firework::after {
+        --x: -50%;
+        --y: -50%;
+        --initialY: -50%;
+        transform: translate(-50%, -50%) rotate(170deg) scale(1.15) rotateY(-30deg);
+    }
+
+    .firework:nth-child(2) {
+        --x: 25vmin;
+        --y: -35vmin;
+        --color1: pink;
+        --color2: violet;
+        --color3: fuchsia;
+        --color4: orchid;
+        --color5: plum;
+        --color6: lavender;
+        animation-delay: -0.6s;
+    }
+
+    .firework:nth-child(3) {
+        --x: -25vmin;
+        --y: -25vmin;
+        --color1: cyan;
+        --color2: lightcyan;
+        --color3: lightblue;
+        --color4: PaleTurquoise;
+        --color5: SkyBlue;
+        --color6: lavender;
+        animation-delay: -1.2s;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -78,9 +185,7 @@ st.markdown(
 HK_TZ = ZoneInfo("Asia/Hong_Kong")
 TARGET_DATE = datetime(2027, 1, 1, 0, 0, 0, tzinfo=HK_TZ)
 
-# Secret URL check: ?preview=true
 is_preview = st.query_params.get("preview") == "true"
-
 placeholder = st.empty()
 
 while True:
@@ -94,7 +199,10 @@ while True:
             minutes, seconds = divmod(remainder, 60)
 
             st.markdown('<div class="badge">✨ VIP NEW YEAR COUNTDOWN ✨</div>', unsafe_allow_html=True)
-            st.markdown('<div class="gold-title">⏳ Almost 2027!</div>', unsafe_allow_html=True)
+            st.markdown(
+                '<div class="title-wrapper">⏳ <span class="gold-title">Almost 2027!</span></div>',
+                unsafe_allow_html=True,
+            )
             st.write("A special New Year surprise from **Joseph Mukashika** unlocks at midnight...")
 
             st.write("")
@@ -109,8 +217,31 @@ while True:
         else:
             st.balloons()
             st.snow()
+
+            # Launch Continuous Sky Fireworks
+            st.markdown(
+                """
+                <div class="firework"></div>
+                <div class="firework"></div>
+                <div class="firework"></div>
+                """,
+                unsafe_allow_html=True,
+            )
+
             st.markdown('<div class="badge">🥂 CHAPTER 2027 UNLOCKED 🥂</div>', unsafe_allow_html=True)
-            st.markdown('<div class="gold-title">🎆 Happy New Year 2027! 🎆</div>', unsafe_allow_html=True)
+            st.markdown(
+                '<div class="title-wrapper">🎆 <span class="gold-title">Happy New Year 2027!</span> 🎆</div>',
+                unsafe_allow_html=True,
+            )
+
+            # Background Celebration Audio Player
+            st.write("🎵 *Tap play for festive New Year vibes:*")
+            st.audio(
+                "https://wikimedia.org",
+                format="audio/ogg",
+                autoplay=True,
+                loop=True,
+            )
 
             st.markdown(
                 """
@@ -131,11 +262,3 @@ while True:
             st.write("")
             col_a, col_b = st.columns(2)
             with col_a:
-                if st.button("🎈 Pop More Balloons!", use_container_width=True):
-                    st.balloons()
-            with col_b:
-                if st.button("❄️ Make It Sparkle!", use_container_width=True):
-                    st.snow()
-            break
-
-    time.sleep(1)
