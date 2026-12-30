@@ -163,7 +163,7 @@ else:
     st.markdown('<div class="badge">🥂 CHAPTER 2027 UNLOCKED 🥂</div>', unsafe_allow_html=True)
     st.markdown('<div class="title-wrapper">🎆 <span class="gold-title">Happy New Year 2027!</span> 🎆</div>', unsafe_allow_html=True)
     st.write("🎵 *Tap play for festive Auld Lang Syne chimes:*")
-    st.audio(make_new_year_music(), format="audio/wav", autoplay=True, loop=True)
+    st.audio(make_new_year_music(), format="audio/wav", autoplay=True)
     st.markdown(
         """
         <div class="wish-box">
@@ -182,8 +182,9 @@ else:
     st.write("")
     col_a, col_b = st.columns(2)
     with col_a:
-        if st.button("🎈 Pop More Balloons!", use_container_width=True):
+        if st.button("🎈 Pop More Balloons!", key="btn_balloons", use_container_width=True):
             st.balloons()
     with col_b:
-        if st.button("❄️ Make It Sparkle!", use_container_width=True):
+        if st.button("❄️ Make It Sparkle!", key="btn_snow", use_container_width=True):
             st.snow()
+
