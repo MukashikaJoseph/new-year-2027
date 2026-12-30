@@ -1,11 +1,9 @@
 import io
 import math
 import struct
-import time
 import wave
-from datetime import datetime
-from zoneinfo import ZoneInfo
 import streamlit as st
+import streamlit.components.v1 as components
 
 st.set_page_config(
     page_title="🎆 Happy New Year 2027 | Joseph Mukashika",
@@ -53,16 +51,6 @@ st.markdown(
         background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-    }
-    [data-testid="stMetricLabel"] {
-        color: #FFD700 !important;
-        font-weight: 700 !important;
-        justify-content: center;
-    }
-    [data-testid="stMetricValue"] {
-        color: #FFFFFF !important;
-        font-size: 2.8em !important;
-        font-weight: 900 !important;
     }
     .wish-box {
         background: rgba(255, 255, 255, 0.08);
@@ -131,31 +119,76 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-HK_TZ = ZoneInfo("Asia/Hong_Kong")
-TARGET_DATE = datetime(2027, 1, 1, 0, 0, 0, tzinfo=HK_TZ)
 is_preview = st.query_params.get("preview") == "true"
+is_unlocked = st.query_params.get("unlocked") == "true"
 
-if TARGET_DATE > datetime.now(HK_TZ) and not is_preview:
-    placeholder = st.empty()
-    while True:
-        now = datetime.now(HK_TZ)
-        remaining = TARGET_DATE - now
-        if remaining.total_seconds() <= 0:
-            st.rerun()
-        days = remaining.days
-        hours, remainder = divmod(remaining.seconds, 3600)
-        minutes, seconds = divmod(remainder, 60)
-        with placeholder.container():
-            st.markdown('<div class="badge">✨ VIP NEW YEAR COUNTDOWN ✨</div>', unsafe_allow_html=True)
-            st.markdown('<div class="title-wrapper">⏳ <span class="gold-title">Almost 2027!</span></div>', unsafe_allow_html=True)
-            st.write("A special New Year surprise from **Joseph Mukashika** unlocks at midnight...")
-            col1, col2, col3, col4 = st.columns(4)
-            col1.metric("Days", days)
-            col2.metric("Hours", hours)
-            col3.metric("Minutes", minutes)
-            col4.metric("Seconds", seconds)
-            st.info("📲 Keep this tab open or bookmark it for midnight on Jan 1, 2027! 🎆")
-        time.sleep(1)
+if not (is_preview or is_unlocked):
+    st.markdown('<div class="badge">✨ VIP NEW YEAR COUNTDOWN ✨</div>', unsafe_allow_html=True)
+    st.markdown('<div class="title-wrapper">⏳ <span class="gold-title">Almost 2027!</span></div>', unsafe_allow_html=True)
+    st.write("A special New Year surprise from **Joseph Mukashika** unlocks at **00:00 your local time**...")
+
+    # Local-device countdown component (reads each visitor's phone/PC clock)
+    components.html(
+        """
+        <div style="font-family: sans-serif; color: white; text-align: center; padding: 10px;">
+            <div style="display: flex; justify-content: space-around; gap: 8px; margin: 15px 0;">
+                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 12px; padding: 12px; flex: 1;">
+                    <div id="days" style="font-size: 2.2em; font-weight: 900; color: #FFFFFF;">--</div>
+                    <div style="font-size: 0.8em; font-weight: 700; color: #FFD700; text-transform: uppercase;">Days</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 12px; padding: 12px; flex: 1;">
+                    <div id="hours" style="font-size: 2.2em; font-weight: 900; color: #FFFFFF;">--</div>
+                    <div style="font-size: 0.8em; font-weight: 700; color: #FFD700; text-transform: uppercase;">Hours</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 12px; padding: 12px; flex: 1;">
+                    <div id="minutes" style="font-size: 2.2em; font-weight: 900; color: #FFFFFF;">--</div>
+                    <div style="font-size: 0.8em; font-weight: 700; color: #FFD700; text-transform: uppercase;">Minutes</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 12px; padding: 12px; flex: 1;">
+                    <div id="seconds" style="font-size: 2.2em; font-weight: 900; color: #FFFFFF;">--</div>
+                    <div style="font-size: 0.8em; font-weight: 700; color: #FFD700; text-transform: uppercase;">Seconds</div>
+                </div>
+            </div>
+            <div id="tz-label" style="font-size: 0.85em; color: #FFD700; margin-top: 8px;"></div>
+        </div>
+
+        <script>
+            // Uses the visitor's own phone/computer local timezone automatically
+            const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            document.getElementById("tz-label").innerText = "Synced to your local time (" + tz + ")";
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const diff = target - now;
+
+                if (diff <= 0) {
+                    const url = new URL(window.parent.location.href);
+                    url.searchParams.set("unlocked", "true");
+                    window.parent.location.href = url.toString();
+                    return;
+                }
+
+                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById("days").innerText = d;
+                document.getElementById("hours").innerText = h;
+                document.getElementById("minutes").innerText = m;
+                document.getElementById("seconds").innerText = s;
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        </script>
+        """,
+        height=175,
+    )
+
+    st.info("📲 Keep this tab open or bookmark it for 00:00 on Jan 1, 2027! 🎆")
+
 else:
     st.balloons()
     st.snow()
@@ -187,4 +220,3 @@ else:
     with col_b:
         if st.button("❄️ Make It Sparkle!", key="btn_snow", use_container_width=True):
             st.snow()
-
