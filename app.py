@@ -1,3 +1,4 @@
+import base64
 import io
 import math
 import struct
@@ -11,7 +12,7 @@ st.set_page_config(
     layout="centered",
 )
 
-def make_new_year_music():
+def make_new_year_music_b64():
     rate = 22050
     notes = [
         (392.00, 0.4), (523.25, 0.6), (523.25, 0.2), (523.25, 0.4),
@@ -32,60 +33,138 @@ def make_new_year_music():
                 val = int(14000 * env * math.sin(2 * math.pi * freq * (i / rate)))
                 frames.extend(struct.pack("<h", val))
         wf.writeframes(frames)
-    return buf.getvalue()
+    return base64.b64encode(buf.getvalue()).decode("utf-8")
 
 st.markdown(
     """
     <style>
+    /* Hide default Streamlit top padding/header for a full-screen app feel */
+    header[data-testid="stHeader"] { display: none; }
+    .block-container {
+        padding-top: 1.5rem !important;
+        padding-bottom: 2rem !important;
+        max-width: 440px !important;
+    }
+
     .stApp {
-        background: radial-gradient(circle at top, #1b1464 0%, #09071a 60%, #000000 100%);
+        background: radial-gradient(circle at top center, #231963 0%, #0d0a24 55%, #05040f 100%);
         color: white;
         text-align: center;
     }
-    .title-wrapper {
-        font-size: 2.4em;
-        font-weight: 900;
-        margin-bottom: 5px;
+
+    .center-wrap {
+        text-align: center;
+        width: 100%;
     }
+
+    .badge {
+        display: inline-block;
+        background: rgba(255, 215, 0, 0.12);
+        border: 1px solid rgba(255, 215, 0, 0.7);
+        color: #FFD700;
+        padding: 5px 16px;
+        border-radius: 50px;
+        font-size: 0.78em;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+        margin-bottom: 12px;
+    }
+
+    .title-wrapper {
+        font-size: 2.15em;
+        font-weight: 900;
+        line-height: 1.2;
+        text-align: center;
+        margin-bottom: 12px;
+    }
+
     .gold-title {
-        background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+        background: linear-gradient(90deg, #d4af37, #fff3b0, #c59b27, #fff3b0, #b8860b);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
+
+    /* Glassmorphism Card matching the mockup */
     .wish-box {
-        background: rgba(255, 255, 255, 0.08);
+        background: rgba(20, 18, 45, 0.65);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         border-radius: 20px;
-        padding: 28px 20px;
-        border: 1.5px solid rgba(255, 215, 0, 0.5);
-        margin-top: 20px;
+        padding: 24px 20px;
+        border: 1.5px solid rgba(255, 215, 0, 0.55);
+        box-shadow: 0 0 28px rgba(255, 215, 0, 0.14);
+        margin-top: 14px;
+        text-align: center;
     }
-    .badge {
-        display: inline-block;
-        background: rgba(255, 215, 0, 0.15);
-        border: 1px solid #FFD700;
+
+    .wish-title {
         color: #FFD700;
-        padding: 5px 14px;
-        border-radius: 50px;
-        font-size: 0.85em;
-        font-weight: 700;
-        margin-bottom: 15px;
+        font-size: 1.25em;
+        font-weight: 800;
+        margin-top: 0;
+        margin-bottom: 14px;
+        line-height: 1.35;
     }
+
+    .wish-body {
+        font-size: 0.98em;
+        line-height: 1.65;
+        color: #f2f2f2;
+        margin-bottom: 16px;
+    }
+
+    .wish-sign {
+        color: #FFD700;
+        font-weight: 700;
+        font-size: 1.02em;
+        margin: 0;
+    }
+
+    /* Force side-by-side dark glass buttons even on mobile */
+    div[data-testid="stHorizontalBlock"] {
+        display: flex !important;
+        flex-direction: row !important;
+        flex-wrap: nowrap !important;
+        gap: 10px !important;
+    }
+    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+        width: 50% !important;
+        flex: 1 1 50% !important;
+        min-width: 0 !important;
+    }
+    div.stButton > button {
+        background: rgba(255, 255, 255, 0.08) !important;
+        color: #FFFFFF !important;
+        border: 1px solid rgba(255, 215, 0, 0.45) !important;
+        border-radius: 50px !important;
+        padding: 0.55rem 0.6rem !important;
+        font-size: 0.85em !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+        box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3) !important;
+    }
+    div.stButton > button:hover {
+        border-color: #FFD700 !important;
+        background: rgba(255, 215, 0, 0.15) !important;
+    }
+
+    /* Top-framed Fireworks */
     @keyframes firework {
-        0% { transform: translate(var(--x), 60vmin); width: 0.5vmin; opacity: 1; }
+        0% { transform: translate(var(--x), 25vmin); width: 0.5vmin; opacity: 1; }
         50% { width: 0.5vmin; opacity: 1; }
-        100% { width: 45vmin; opacity: 0; }
+        100% { width: 42vmin; opacity: 0; }
     }
     .firework, .firework::before, .firework::after {
         --color1: #FFD700;
         --color2: #FF69B4;
         --color3: #00FFFF;
         --color4: #ADFF2F;
-        --y: -30vmin;
+        --y: -36vmin;
         --x: -50%;
         content: "";
-        animation: firework 2s infinite;
+        animation: firework 2.2s infinite;
         position: fixed;
-        top: 50%;
+        top: 22%;
         left: 50%;
         transform: translate(-50%, var(--y));
         width: 0.5vmin;
@@ -104,16 +183,8 @@ st.markdown(
         pointer-events: none;
         z-index: 999;
     }
-    .firework:nth-child(2) {
-        --x: 25vmin;
-        --y: -35vmin;
-        animation-delay: -0.7s;
-    }
-    .firework:nth-child(3) {
-        --x: -25vmin;
-        --y: -25vmin;
-        animation-delay: -1.4s;
-    }
+    .firework:nth-child(2) { --x: 26vmin; --y: -38vmin; animation-delay: -0.7s; }
+    .firework:nth-child(3) { --x: -26vmin; --y: -34vmin; animation-delay: -1.4s; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -123,9 +194,9 @@ is_preview = st.query_params.get("preview") == "true"
 is_unlocked = st.query_params.get("unlocked") == "true"
 
 if not (is_preview or is_unlocked):
-    st.markdown('<div class="badge">✨ VIP NEW YEAR COUNTDOWN ✨</div>', unsafe_allow_html=True)
+    st.markdown('<div class="center-wrap"><div class="badge">✨ VIP NEW YEAR COUNTDOWN ✨</div></div>', unsafe_allow_html=True)
     st.markdown('<div class="title-wrapper">⏳ <span class="gold-title">Almost 2027!</span></div>', unsafe_allow_html=True)
-    st.write("A special New Year surprise from **Joseph Mukashika** unlocks at **00:00 your local time**...")
+    st.markdown('<p style="text-align:center; color:#e0e0e0;">A special New Year surprise from <b>Joseph Mukashika</b> unlocks at <b>00:00 your local time</b>...</p>', unsafe_allow_html=True)
 
     components.html(
         """
@@ -173,22 +244,10 @@ if not (is_preview or is_unlocked):
         </style>
 
         <div class="grid">
-            <div class="card">
-                <div id="days" class="num">--</div>
-                <div class="lbl">Days</div>
-            </div>
-            <div class="card">
-                <div id="hours" class="num">--</div>
-                <div class="lbl">Hours</div>
-            </div>
-            <div class="card">
-                <div id="minutes" class="num">--</div>
-                <div class="lbl">Minutes</div>
-            </div>
-            <div class="card">
-                <div id="seconds" class="num">--</div>
-                <div class="lbl">Seconds</div>
-            </div>
+            <div class="card"><div id="days" class="num">--</div><div class="lbl">Days</div></div>
+            <div class="card"><div id="hours" class="num">--</div><div class="lbl">Hours</div></div>
+            <div class="card"><div id="minutes" class="num">--</div><div class="lbl">Minutes</div></div>
+            <div class="card"><div id="seconds" class="num">--</div><div class="lbl">Seconds</div></div>
         </div>
         <div id="tz-label"></div>
 
@@ -231,31 +290,3 @@ if not (is_preview or is_unlocked):
 else:
     st.balloons()
     st.snow()
-    st.markdown('<div class="firework"></div><div class="firework"></div><div class="firework"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="badge">🥂 CHAPTER 2027 UNLOCKED 🥂</div>', unsafe_allow_html=True)
-    st.markdown('<div class="title-wrapper">🎆 <span class="gold-title">Happy New Year 2027!</span> 🎆</div>', unsafe_allow_html=True)
-    st.write("🎵 *Tap play for festive Auld Lang Syne chimes:*")
-    st.audio(make_new_year_music(), format="audio/wav", autoplay=True)
-    st.markdown(
-        """
-        <div class="wish-box">
-            <h3 style="color: #FFD700; margin-top: 0;">✨ Mwapoleni! Umwaka Upya Umusuma 2027! ✨</h3>
-            <p style="font-size: 1.1em; line-height: 1.7; color: #f5f5f5;">
-                Goodbye 2026, hello 2027! Nangu ndi ukutali, umutima wandi uli na imwe.
-                May this new year bring you big breakthroughs, unstoppable joy, great health, and endless blessings.
-            </p>
-            <p style="color: #FFD700; font-weight: 700; font-size: 1.15em; margin-top: 20px; margin-bottom: 0;">
-                — Sent with love by Joseph Mukashika ❤️🐍
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-    st.write("")
-    col_a, col_b = st.columns(2)
-    with col_a:
-        if st.button("🎈 Pop More Balloons!", key="btn_balloons", use_container_width=True):
-            st.balloons()
-    with col_b:
-        if st.button("❄️ Make It Sparkle!", key="btn_snow", use_container_width=True):
-            st.snow()
