@@ -218,7 +218,6 @@ while True:
             st.balloons()
             st.snow()
 
-            # Launch Continuous Sky Fireworks
             st.markdown(
                 """
                 <div class="firework"></div>
@@ -234,8 +233,7 @@ while True:
                 unsafe_allow_html=True,
             )
 
-            # Background Celebration Audio Player
-            st.write("🎵 *Tap play for festive New Year vibes:*")
+            st.write("🎵 *Tap play for festive New Year music:*")
             st.audio(
                 "https://wikimedia.org",
                 format="audio/ogg",
@@ -262,3 +260,5 @@ while True:
             st.write("")
             col_a, col_b = st.columns(2)
             with col_a:
+                if st.button("🎈 Pop More Balloons!", use_container_width=True):
+                    st.balloons()
