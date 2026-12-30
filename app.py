@@ -17,11 +17,21 @@ st.markdown(
         color: white;
         text-align: center;
     }
+    /* Make countdown labels and numbers bright & readable */
+    [data-testid="stMetricLabel"] {
+        color: #FFD700 !important;
+        font-size: 1.1em !important;
+        justify-content: center;
+    }
+    [data-testid="stMetricValue"] {
+        color: #FFFFFF !important;
+        font-size: 2.5em !important;
+    }
     .wish-box {
-        background: rgba(255, 255, 255, 0.1);
+        background: rgba(255, 255, 255, 0.12);
         border-radius: 15px;
         padding: 25px;
-        border: 1px solid rgba(255, 215, 0, 0.4);
+        border: 1px solid rgba(255, 215, 0, 0.5);
         margin-top: 20px;
     }
     h1 {
@@ -37,7 +47,6 @@ st.markdown(
 HK_TZ = ZoneInfo("Asia/Hong_Kong")
 TARGET_DATE = datetime(2027, 1, 1, 0, 0, 0, tzinfo=HK_TZ)
 
-preview = st.checkbox("👀 Sneak peek (Test Jan 1st view now)")
 placeholder = st.empty()
 
 while True:
@@ -45,13 +54,13 @@ while True:
     remaining = TARGET_DATE - now
 
     with placeholder.container():
-        if remaining.total_seconds() > 0 and not preview:
+        if remaining.total_seconds() > 0:
             days = remaining.days
             hours, remainder = divmod(remaining.seconds, 3600)
             minutes, seconds = divmod(remainder, 60)
 
             st.title("⏳ Almost 2027!")
-            st.write("A special New Year surprise is locked until midnight...")
+            st.write("A special New Year surprise from Joseph is locked until midnight...")
 
             col1, col2, col3, col4 = st.columns(4)
             col1.metric("Days", days)
@@ -68,7 +77,7 @@ while True:
                 """
                 <div class="wish-box">
                     <h3>✨ Wishing You an Amazing 2027! ✨</h3>
-                    <p style="font-size: 1.1em; line-height: 1.6;">
+                    <p style="font-size: 1.1em; line-height: 1.6; color: white;">
                         Goodbye 2026, hello 2027! May this new year bring you 
                         endless joy, good health, big wins, and unforgettable memories.
                     </p>
