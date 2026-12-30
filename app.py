@@ -253,6 +253,6 @@ else:
     st.markdown('<div class="title-wrapper">🎆 <span class="gold-title">Happy New Year<br>2027!</span> 🎆</div>', unsafe_allow_html=True)
 
     audio_b64 = make_new_year_music_b64()
-    components.html(
-        f"""
-        <div style="display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,215,0,0.45); border-radius:50px; padding:8px 16px; font-family:sans-serif; color:white;">
+    audio_html = (
+        '<div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);'
+        'border:1px solid rgba(255,215,0,0.45);border-radius:50px;padding:8px 16px;font-family:sans-serif;color:white;">'
