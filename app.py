@@ -129,27 +129,68 @@ if not (is_preview or is_unlocked):
 
     components.html(
         """
-        <div style="font-family: sans-serif; color: white; text-align: center; padding: 10px;">
-            <div style="display: flex; justify-content: space-around; gap: 8px; margin: 15px 0;">
-                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 12px; padding: 12px; flex: 1;">
-                    <div id="days" style="font-size: 2.2em; font-weight: 900; color: #FFFFFF;">--</div>
-                    <div style="font-size: 0.8em; font-weight: 700; color: #FFD700; text-transform: uppercase;">Days</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 12px; padding: 12px; flex: 1;">
-                    <div id="hours" style="font-size: 2.2em; font-weight: 900; color: #FFFFFF;">--</div>
-                    <div style="font-size: 0.8em; font-weight: 700; color: #FFD700; text-transform: uppercase;">Hours</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 12px; padding: 12px; flex: 1;">
-                    <div id="minutes" style="font-size: 2.2em; font-weight: 900; color: #FFFFFF;">--</div>
-                    <div style="font-size: 0.8em; font-weight: 700; color: #FFD700; text-transform: uppercase;">Minutes</div>
-                </div>
-                <div style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,215,0,0.4); border-radius: 12px; padding: 12px; flex: 1;">
-                    <div id="seconds" style="font-size: 2.2em; font-weight: 900; color: #FFFFFF;">--</div>
-                    <div style="font-size: 0.8em; font-weight: 700; color: #FFD700; text-transform: uppercase;">Seconds</div>
-                </div>
+        <style>
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+                color: white;
+                text-align: center;
+                background: transparent;
+                padding: 4px 2px;
+            }
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 6px;
+                width: 100%;
+                max-width: 420px;
+                margin: 8px auto 12px auto;
+            }
+            .card {
+                background: rgba(255, 255, 255, 0.08);
+                border: 1px solid rgba(255, 215, 0, 0.45);
+                border-radius: 12px;
+                padding: 10px 4px;
+            }
+            .num {
+                font-size: 1.9em;
+                font-weight: 900;
+                color: #FFFFFF;
+                line-height: 1.15;
+            }
+            .lbl {
+                font-size: 0.68em;
+                font-weight: 700;
+                color: #FFD700;
+                text-transform: uppercase;
+                margin-top: 4px;
+                letter-spacing: 0.5px;
+            }
+            #tz-label {
+                font-size: 0.85em;
+                color: #FFD700;
+            }
+        </style>
+
+        <div class="grid">
+            <div class="card">
+                <div id="days" class="num">--</div>
+                <div class="lbl">Days</div>
             </div>
-            <div id="tz-label" style="font-size: 0.85em; color: #FFD700; margin-top: 8px;"></div>
+            <div class="card">
+                <div id="hours" class="num">--</div>
+                <div class="lbl">Hours</div>
+            </div>
+            <div class="card">
+                <div id="minutes" class="num">--</div>
+                <div class="lbl">Minutes</div>
+            </div>
+            <div class="card">
+                <div id="seconds" class="num">--</div>
+                <div class="lbl">Seconds</div>
+            </div>
         </div>
+        <div id="tz-label"></div>
 
         <script>
             const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
@@ -182,7 +223,7 @@ if not (is_preview or is_unlocked):
             setInterval(updateCountdown, 1000);
         </script>
         """,
-        height=175,
+        height=145,
     )
 
     st.info("📲 Keep this tab open or bookmark it for 00:00 on Jan 1, 2027! 🎆")
