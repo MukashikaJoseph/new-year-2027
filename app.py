@@ -127,7 +127,6 @@ if not (is_preview or is_unlocked):
     st.markdown('<div class="title-wrapper">⏳ <span class="gold-title">Almost 2027!</span></div>', unsafe_allow_html=True)
     st.write("A special New Year surprise from **Joseph Mukashika** unlocks at **00:00 your local time**...")
 
-    # Local-device countdown component (reads each visitor's phone/PC clock)
     components.html(
         """
         <div style="font-family: sans-serif; color: white; text-align: center; padding: 10px;">
@@ -153,7 +152,6 @@ if not (is_preview or is_unlocked):
         </div>
 
         <script>
-            // Uses the visitor's own phone/computer local timezone automatically
             const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
             const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
             document.getElementById("tz-label").innerText = "Synced to your local time (" + tz + ")";
@@ -200,10 +198,10 @@ else:
     st.markdown(
         """
         <div class="wish-box">
-            <h3 style="color: #FFD700; margin-top: 0;">✨ Cheers to New Beginnings! ✨</h3>
+            <h3 style="color: #FFD700; margin-top: 0;">✨ Mwapoleni! Umwaka Upya Umusuma 2027! ✨</h3>
             <p style="font-size: 1.1em; line-height: 1.7; color: #f5f5f5;">
-                Goodbye 2026, hello 2027! May this new year bring you
-                big breakthroughs, unstoppable joy, great health, and memories worth keeping forever.
+                Goodbye 2026, hello 2027! Nangu ndi ukutali, umutima wandi uli na imwe.
+                May this new year bring you big breakthroughs, unstoppable joy, great health, and endless blessings.
             </p>
             <p style="color: #FFD700; font-weight: 700; font-size: 1.15em; margin-top: 20px; margin-bottom: 0;">
                 — Sent with love by Joseph Mukashika ❤️🐍
