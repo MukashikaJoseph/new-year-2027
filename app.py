@@ -38,25 +38,21 @@ def make_new_year_music_b64():
 st.markdown(
     """
     <style>
-    /* Hide default Streamlit top padding/header for a full-screen app feel */
     header[data-testid="stHeader"] { display: none; }
     .block-container {
         padding-top: 1.5rem !important;
         padding-bottom: 2rem !important;
         max-width: 440px !important;
     }
-
     .stApp {
         background: radial-gradient(circle at top center, #231963 0%, #0d0a24 55%, #05040f 100%);
         color: white;
         text-align: center;
     }
-
     .center-wrap {
         text-align: center;
         width: 100%;
     }
-
     .badge {
         display: inline-block;
         background: rgba(255, 215, 0, 0.12);
@@ -69,7 +65,6 @@ st.markdown(
         letter-spacing: 0.8px;
         margin-bottom: 12px;
     }
-
     .title-wrapper {
         font-size: 2.15em;
         font-weight: 900;
@@ -77,14 +72,11 @@ st.markdown(
         text-align: center;
         margin-bottom: 12px;
     }
-
     .gold-title {
         background: linear-gradient(90deg, #d4af37, #fff3b0, #c59b27, #fff3b0, #b8860b);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
-
-    /* Glassmorphism Card matching the mockup */
     .wish-box {
         background: rgba(20, 18, 45, 0.65);
         backdrop-filter: blur(12px);
@@ -93,10 +85,9 @@ st.markdown(
         padding: 24px 20px;
         border: 1.5px solid rgba(255, 215, 0, 0.55);
         box-shadow: 0 0 28px rgba(255, 215, 0, 0.14);
-        margin-top: 14px;
+        margin-top: 10px;
         text-align: center;
     }
-
     .wish-title {
         color: #FFD700;
         font-size: 1.25em;
@@ -105,22 +96,18 @@ st.markdown(
         margin-bottom: 14px;
         line-height: 1.35;
     }
-
     .wish-body {
         font-size: 0.98em;
         line-height: 1.65;
         color: #f2f2f2;
         margin-bottom: 16px;
     }
-
     .wish-sign {
         color: #FFD700;
         font-weight: 700;
         font-size: 1.02em;
         margin: 0;
     }
-
-    /* Force side-by-side dark glass buttons even on mobile */
     div[data-testid="stHorizontalBlock"] {
         display: flex !important;
         flex-direction: row !important;
@@ -147,8 +134,6 @@ st.markdown(
         border-color: #FFD700 !important;
         background: rgba(255, 215, 0, 0.15) !important;
     }
-
-    /* Top-framed Fireworks */
     @keyframes firework {
         0% { transform: translate(var(--x), 25vmin); width: 0.5vmin; opacity: 1; }
         50% { width: 0.5vmin; opacity: 1; }
@@ -223,26 +208,10 @@ if not (is_preview or is_unlocked):
                 border-radius: 12px;
                 padding: 10px 4px;
             }
-            .num {
-                font-size: 1.9em;
-                font-weight: 900;
-                color: #FFFFFF;
-                line-height: 1.15;
-            }
-            .lbl {
-                font-size: 0.68em;
-                font-weight: 700;
-                color: #FFD700;
-                text-transform: uppercase;
-                margin-top: 4px;
-                letter-spacing: 0.5px;
-            }
-            #tz-label {
-                font-size: 0.85em;
-                color: #FFD700;
-            }
+            .num { font-size: 1.9em; font-weight: 900; color: #FFFFFF; line-height: 1.15; }
+            .lbl { font-size: 0.68em; font-weight: 700; color: #FFD700; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
+            #tz-label { font-size: 0.85em; color: #FFD700; }
         </style>
-
         <div class="grid">
             <div class="card"><div id="days" class="num">--</div><div class="lbl">Days</div></div>
             <div class="card"><div id="hours" class="num">--</div><div class="lbl">Hours</div></div>
@@ -250,43 +219,40 @@ if not (is_preview or is_unlocked):
             <div class="card"><div id="seconds" class="num">--</div><div class="lbl">Seconds</div></div>
         </div>
         <div id="tz-label"></div>
-
         <script>
             const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
             const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
             document.getElementById("tz-label").innerText = "Synced to your local time (" + tz + ")";
-
             function updateCountdown() {
                 const now = new Date().getTime();
                 const diff = target - now;
-
                 if (diff <= 0) {
                     const url = new URL(window.parent.location.href);
                     url.searchParams.set("unlocked", "true");
                     window.parent.location.href = url.toString();
                     return;
                 }
-
-                const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-                const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                const s = Math.floor((diff % (1000 * 60)) / 1000);
-
-                document.getElementById("days").innerText = d;
-                document.getElementById("hours").innerText = h;
-                document.getElementById("minutes").innerText = m;
-                document.getElementById("seconds").innerText = s;
+                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
             }
-
             updateCountdown();
             setInterval(updateCountdown, 1000);
         </script>
         """,
         height=145,
     )
-
     st.info("📲 Keep this tab open or bookmark it for 00:00 on Jan 1, 2027! 🎆")
 
 else:
     st.balloons()
     st.snow()
+    st.markdown('<div class="firework"></div><div class="firework"></div><div class="firework"></div>', unsafe_allow_html=True)
+    st.markdown('<div class="center-wrap"><div class="badge">🥂 CHAPTER 2027 UNLOCKED 🥂</div></div>', unsafe_allow_html=True)
+    st.markdown('<div class="title-wrapper">🎆 <span class="gold-title">Happy New Year<br>2027!</span> 🎆</div>', unsafe_allow_html=True)
+
+    audio_b64 = make_new_year_music_b64()
+    components.html(
+        f"""
+        <div style="display:flex; align-items:center; gap:10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,215,0,0.45); border-radius:50px; padding:8px 16px; font-family:sans-serif; color:white;">
