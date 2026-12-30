@@ -35,9 +35,12 @@ def make_new_year_music_b64():
         wf.writeframes(frames)
     return base64.b64encode(buf.getvalue()).decode("utf-8")
 
+def tag(name, attrs="", inner=""):
+    open_t = f"<{name} {attrs}>" if attrs else f"<{name}>"
+    return f"{open_t}{inner}</{name}>"
+
 st.markdown(
-    """
-    <style>
+    tag("style", "", """
     header[data-testid="stHeader"] { display: none; }
     .block-container {
         padding-top: 1.5rem !important;
@@ -49,10 +52,7 @@ st.markdown(
         color: white;
         text-align: center;
     }
-    .center-wrap {
-        text-align: center;
-        width: 100%;
-    }
+    .center-wrap { text-align: center; width: 100%; }
     .badge {
         display: inline-block;
         background: rgba(255, 215, 0, 0.12);
@@ -140,12 +140,8 @@ st.markdown(
         100% { width: 42vmin; opacity: 0; }
     }
     .firework, .firework::before, .firework::after {
-        --color1: #FFD700;
-        --color2: #FF69B4;
-        --color3: #00FFFF;
-        --color4: #ADFF2F;
-        --y: -36vmin;
-        --x: -50%;
+        --color1: #FFD700; --color2: #FF69B4; --color3: #00FFFF; --color4: #ADFF2F;
+        --y: -36vmin; --x: -50%;
         content: "";
         animation: firework 2.2s infinite;
         position: fixed;
@@ -170,8 +166,7 @@ st.markdown(
     }
     .firework:nth-child(2) { --x: 26vmin; --y: -38vmin; animation-delay: -0.7s; }
     .firework:nth-child(3) { --x: -26vmin; --y: -34vmin; animation-delay: -1.4s; }
-    </style>
-    """,
+    """),
     unsafe_allow_html=True,
 )
 
@@ -179,80 +174,59 @@ is_preview = st.query_params.get("preview") == "true"
 is_unlocked = st.query_params.get("unlocked") == "true"
 
 if not (is_preview or is_unlocked):
-    st.markdown('<div class="center-wrap"><div class="badge">✨ VIP NEW YEAR COUNTDOWN ✨</div></div>', unsafe_allow_html=True)
-    st.markdown('<div class="title-wrapper">⏳ <span class="gold-title">Almost 2027!</span></div>', unsafe_allow_html=True)
-    st.markdown('<p style="text-align:center; color:#e0e0e0;">A special New Year surprise from <b>Joseph Mukashika</b> unlocks at <b>00:00 your local time</b>...</p>', unsafe_allow_html=True)
+    badge_html = tag("div", 'class="center-wrap"', tag("div", 'class="badge"', "✨ VIP NEW YEAR COUNTDOWN ✨"))
+    title_html = tag("div", 'class="title-wrapper"', "⏳ " + tag("span", 'class="gold-title"', "Almost 2027!"))
+    sub_html = tag("p", 'style="text-align:center;color:#e0e0e0;"', "A special New Year surprise from " + tag("b", "", "Joseph Mukashika") + " unlocks at " + tag("b", "", "00:00 your local time") + "...")
+    st.markdown(badge_html + title_html + sub_html, unsafe_allow_html=True)
 
-    components.html(
-        """
-        <style>
-            * { box-sizing: border-box; margin: 0; padding: 0; }
-            body {
-                font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-                color: white;
-                text-align: center;
-                background: transparent;
-                padding: 4px 2px;
+    cd_css = tag("style", "", """
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: white; text-align: center; background: transparent; padding: 4px 2px; }
+        .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 420px; margin: 8px auto 12px auto; }
+        .card { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 215, 0, 0.45); border-radius: 12px; padding: 10px 4px; }
+        .num { font-size: 1.9em; font-weight: 900; color: #FFFFFF; line-height: 1.15; }
+        .lbl { font-size: 0.68em; font-weight: 700; color: #FFD700; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
+        #tz-label { font-size: 0.85em; color: #FFD700; }
+    """)
+    cards = "".join([
+        tag("div", 'class="card"', tag("div", f'id="{k}" class="num"', "--") + tag("div", 'class="lbl"', lbl))
+        for k, lbl in [("days", "Days"), ("hours", "Hours"), ("minutes", "Minutes"), ("seconds", "Seconds")]
+    ])
+    cd_js = tag("script", "", """
+        const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+        const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        document.getElementById("tz-label").innerText = "Synced to your local time (" + tz + ")";
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = target - now;
+            if (diff <= 0) {
+                const url = new URL(window.parent.location.href);
+                url.searchParams.set("unlocked", "true");
+                window.parent.location.href = url.toString();
+                return;
             }
-            .grid {
-                display: grid;
-                grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 6px;
-                width: 100%;
-                max-width: 420px;
-                margin: 8px auto 12px auto;
-            }
-            .card {
-                background: rgba(255, 255, 255, 0.08);
-                border: 1px solid rgba(255, 215, 0, 0.45);
-                border-radius: 12px;
-                padding: 10px 4px;
-            }
-            .num { font-size: 1.9em; font-weight: 900; color: #FFFFFF; line-height: 1.15; }
-            .lbl { font-size: 0.68em; font-weight: 700; color: #FFD700; text-transform: uppercase; margin-top: 4px; letter-spacing: 0.5px; }
-            #tz-label { font-size: 0.85em; color: #FFD700; }
-        </style>
-        <div class="grid">
-            <div class="card"><div id="days" class="num">--</div><div class="lbl">Days</div></div>
-            <div class="card"><div id="hours" class="num">--</div><div class="lbl">Hours</div></div>
-            <div class="card"><div id="minutes" class="num">--</div><div class="lbl">Minutes</div></div>
-            <div class="card"><div id="seconds" class="num">--</div><div class="lbl">Seconds</div></div>
-        </div>
-        <div id="tz-label"></div>
-        <script>
-            const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
-            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-            document.getElementById("tz-label").innerText = "Synced to your local time (" + tz + ")";
-            function updateCountdown() {
-                const now = new Date().getTime();
-                const diff = target - now;
-                if (diff <= 0) {
-                    const url = new URL(window.parent.location.href);
-                    url.searchParams.set("unlocked", "true");
-                    window.parent.location.href = url.toString();
-                    return;
-                }
-                document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
-                document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-                document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
-            }
-            updateCountdown();
-            setInterval(updateCountdown, 1000);
-        </script>
-        """,
-        height=145,
-    )
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24));
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000);
+        }
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    """)
+    components.html(cd_css + tag("div", 'class="grid"', cards) + tag("div", 'id="tz-label"', "") + cd_js, height=145)
     st.info("📲 Keep this tab open or bookmark it for 00:00 on Jan 1, 2027! 🎆")
 
 else:
     st.balloons()
     st.snow()
-    st.markdown('<div class="firework"></div><div class="firework"></div><div class="firework"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="center-wrap"><div class="badge">🥂 CHAPTER 2027 UNLOCKED 🥂</div></div>', unsafe_allow_html=True)
-    st.markdown('<div class="title-wrapper">🎆 <span class="gold-title">Happy New Year<br>2027!</span> 🎆</div>', unsafe_allow_html=True)
+    fw = "".join([tag("div", 'class="firework"', "") for _ in range(3)])
+    badge_u = tag("div", 'class="center-wrap"', tag("div", 'class="badge"', "🥂 CHAPTER 2027 UNLOCKED 🥂"))
+    title_u = tag("div", 'class="title-wrapper"', "🎆 " + tag("span", 'class="gold-title"', "Happy New Year<br>2027!") + " 🎆")
+    st.markdown(fw + badge_u + title_u, unsafe_allow_html=True)
 
     audio_b64 = make_new_year_music_b64()
-    audio_html = (
-        '<div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,0.08);'
-        'border:1px solid rgba(255,215,0,0.45);border-radius:50px;padding:8px 16px;font-family:sans-serif;color:white;">'
+    play_btn = tag("button", 'id="playBtn" onclick="togglePlay()" style="background:none;border:none;color:#FFD700;font-size:1.15em;cursor:pointer;padding:0 4px;"', "▶")
+    label_txt = tag("span", 'style="font-size:0.85em;white-space:nowrap;color:#f5f5f5;"', "Auld Lang Syne (0:06)")
+    prog_fill = tag("div", 'id="bar" style="width:0%;height:100%;background:#FFD700;border-radius:4px;"', "")
+    prog_bg = tag("div", 'style="flex:1;height:4px;background:rgba(255,255,255,0.2);border-radius:4px;overflow:hidden;"', prog_fill)
+    vol_icon = tag("span", 'style="font-size:0.95em;color:#FFD700;"', "🔊")
