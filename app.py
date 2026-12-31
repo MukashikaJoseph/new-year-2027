@@ -14,18 +14,7 @@ except ZoneInfoNotFoundError:
     # Zambia observes Central Africa Time (UTC+2) at the target date.
     ZAMBIA_TZ = timezone(timedelta(hours=2), name="CAT")
 
-# Temporary two-minute test mode
-TEST_MODE = st.query_params.get("test") == "true"
-
-if TEST_MODE:
-    if "test_target" not in st.session_state:
-        st.session_state["test_target"] = (
-            datetime.now(ZAMBIA_TZ) + timedelta(minutes=2)
-        )
-
-    TARGET = st.session_state["test_target"]
-else:
-    TARGET = datetime(2027, 1, 1, 0, 0, 0, tzinfo=ZAMBIA_TZ)
+TARGET = datetime(2027, 1, 1, 0, 0, 0, tzinfo=ZAMBIA_TZ)
 
 def remaining_seconds(now=None):
     if now is None:
