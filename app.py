@@ -1,55 +1,20 @@
-import base64, io, math, struct, wave
-import streamlit as st
-import streamlit.components.v1 as components
+        el("div", 'class="countdown-grid"', boxes) +
+        el("div", 'class="countdown-zone"', "Synced to Zambia time (Africa/Lusaka, UTC+2)"),
+        unsafe_allow_html=True,
+    )
 
-st.set_page_config(page_title="🎆 Happy New Year 2027 | Joseph Mukashika", page_icon="🥂", layout="centered")
+if not (preview or is_unlocked()):
+    st.markdown(
+        el("div", 'class="cw"', el("div", 'class="badge"', "✨ VIP NEW YEAR COUNTDOWN ✨")) +
+        el("div", 'class="tw"', "⏳ " + el("span", 'class="gt"', "Almost 2027!")) +
+        el("p", 'style="text-align:center;color:#e0e0e0;"',
+           "A special New Year surprise from " + el("b", "", "Joseph Mukashika") +
+           " unlocks at " + el("b", "", "00:00 Zambia time") + "..."),
+        unsafe_allow_html=True,
+    )
+    show_countdown()
+    st.info("📲 Keep this tab open or bookmark it for 00:00 Zambia time on Jan 1, 2027! 🎆")
 
-def make_music():
-    rate = 22050
-    notes = [(392,0.4),(523.25,0.6),(523.25,0.2),(523.25,0.4),(659.25,0.4),(587.33,0.6),(523.25,0.2),(587.33,0.4),(659.25,0.4),(523.25,0.6),(523.25,0.2),(659.25,0.4),(783.99,0.4),(880,1.0)]
-    buf = io.BytesIO()
-    with wave.open(buf, "wb") as wf:
-        wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(rate)
-        frames = bytearray()
-        for f, d in notes:
-            tot = int(rate * d)
-            for i in range(tot):
-                val = int(14000 * math.exp(-3.0 * (i / tot)) * math.sin(2 * math.pi * f * (i / rate)))
-                frames.extend(struct.pack("<h", val))
-        wf.writeframes(frames)
-    return base64.b64encode(buf.getvalue()).decode()
-
-def el(t, a="", c=""):
-    return f"<{t} {a}>{c}</{t}>" if a else f"<{t}>{c}</{t}>"
-
-st.markdown(el("style", "", """
-header[data-testid="stHeader"] { display: none; }
-.block-container { padding-top: 1.5rem !important; max-width: 440px !important; }
-.stApp { background: radial-gradient(circle at top, #231963 0%, #0d0a24 55%, #05040f 100%); color: white; text-align: center; }
-.cw { text-align: center; width: 100%; }
-.badge { display: inline-block; background: rgba(255,215,0,0.12); border: 1px solid rgba(255,215,0,0.7); color: #FFD700; padding: 5px 16px; border-radius: 50px; font-size: 0.78em; font-weight: 700; margin-bottom: 12px; }
-.tw { font-size: 2.15em; font-weight: 900; line-height: 1.2; text-align: center; margin-bottom: 12px; }
-.gt { background: linear-gradient(90deg, #d4af37, #fff3b0, #c59b27, #fff3b0, #b8860b); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-.wbox { background: rgba(20,18,45,0.68); border-radius: 20px; padding: 24px 20px; border: 1.5px solid rgba(255,215,0,0.55); box-shadow: 0 0 28px rgba(255,215,0,0.14); margin-top: 10px; text-align: center; }
-.wt { color: #FFD700; font-size: 1.25em; font-weight: 800; margin-bottom: 14px; line-height: 1.35; }
-.wb { font-size: 0.98em; line-height: 1.65; color: #f2f2f2; margin-bottom: 16px; }
-.ws { color: #FFD700; font-weight: 700; font-size: 1.02em; margin: 0; }
-div[data-testid="stHorizontalBlock"] { display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; gap: 8px !important; width: 100% !important; }
-div[data-testid="stHorizontalBlock"] > div { flex: 1 1 0px !important; min-width: 0 !important; width: auto !important; }
-div.stButton > button { width: 100% !important; background: rgba(255,255,255,0.08) !important; color: #FFF !important; border: 1px solid rgba(255,215,0,0.45) !important; border-radius: 50px !important; padding: 0.5rem 0.3rem !important; font-size: 0.78em !important; font-weight: 600 !important; white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; }
-@keyframes fw { 0% { transform: translate(var(--x), 25vmin); width: 0.5vmin; opacity: 1; } 50% { width: 0.5vmin; opacity: 1; } 100% { width: 42vmin; opacity: 0; } }
-.fw, .fw::before, .fw::after { --c1:#FFD700; --c2:#FF69B4; --c3:#00FFFF; --c4:#ADFF2F; --y:-36vmin; --x:-50%; content:""; animation: fw 2.2s infinite; position:fixed; top:22%; left:50%; transform:translate(-50%,var(--y)); width:0.5vmin; aspect-ratio:1; background: radial-gradient(circle,var(--c1) 0.4vmin,#0000 0) 50% 0%, radial-gradient(circle,var(--c2) 0.4vmin,#0000 0) 100% 50%, radial-gradient(circle,var(--c3) 0.4vmin,#0000 0) 50% 100%, radial-gradient(circle,var(--c4) 0.4vmin,#0000 0) 0% 50%, radial-gradient(circle,var(--c1) 0.4vmin,#0000 0) 80% 80%, radial-gradient(circle,var(--c2) 0.4vmin,#0000 0) 20% 80%; background-size:0.5vmin 0.5vmin; background-repeat:no-repeat; pointer-events:none; z-index:999; }
-.fw:nth-child(2) { --x: 26vmin; --y: -38vmin; animation-delay: -0.7s; }
-.fw:nth-child(3) { --x: -26vmin; --y: -34vmin; animation-delay: -1.4s; }
-"""), unsafe_allow_html=True)
-
-if not (st.query_params.get("preview") == "true" or st.query_params.get("unlocked") == "true"):
-    st.markdown(el("div",'class="cw"',el("div",'class="badge"',"✨ VIP NEW YEAR COUNTDOWN ✨")) + el("div",'class="tw"',"⏳ "+el("span",'class="gt"',"Almost 2027!")) + el("p",'style="text-align:center;color:#e0e0e0;"',"A special New Year surprise from "+el("b","","Joseph Mukashika")+" unlocks at "+el("b","","00:00 your local time")+"..."), unsafe_allow_html=True)
-    css = el("style","","*{box-sizing:border-box;margin:0;padding:0;}body{font-family:sans-serif;color:white;text-align:center;background:transparent;}.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:420px;margin:8px auto 12px;}.c{background:rgba(255,255,255,0.08);border:1px solid rgba(255,215,0,0.45);border-radius:12px;padding:10px 4px;}.n{font-size:1.9em;font-weight:900;}.l{font-size:0.68em;font-weight:700;color:#FFD700;text-transform:uppercase;margin-top:4px;}#tz{font-size:0.85em;color:#FFD700;}")
-    boxes = "".join([el("div",'class="c"',el("div",f'id="{k}" class="n"',"--")+el("div",'class="l"',v)) for k,v in [("d","Days"),("h","Hours"),("m","Minutes"),("s","Seconds")]])
-    js = el("script","","const t=new Date(2027,0,1,0,0,0).getTime();document.getElementById('tz').innerText='Synced to your local time ('+Intl.DateTimeFormat().resolvedOptions().timeZone+')';function u(){const f=t-Date.now();if(f<=0){const x=new URL(window.parent.location.href);x.searchParams.set('unlocked','true');window.parent.location.href=x.toString();return;}document.getElementById('d').innerText=Math.floor(f/864e5);document.getElementById('h').innerText=Math.floor(f%864e5/36e5);document.getElementById('m').innerText=Math.floor(f%36e5/6e4);document.getElementById('s').innerText=Math.floor(f%6e4/1e3);}u();setInterval(u,1000);")
-    components.html(css + el("div",'class="g"',boxes) + el("div",'id="tz"',"") + js, height=145)
-    st.info("📲 Keep this tab open or bookmark it for 00:00 on Jan 1, 2027! 🎆")
 else:
     st.balloons()
     st.snow()
